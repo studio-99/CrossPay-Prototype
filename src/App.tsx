@@ -7,6 +7,8 @@ import { LoginPage } from './pages/LoginPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { SendPage } from './pages/SendPage'
 import { ReviewPage } from './pages/ReviewPage'
+import { ProcessingPage } from './pages/ProcessingPage'
+import { SuccessPage } from './pages/SuccessPage'
 
 function Landing() {
   return (
@@ -39,8 +41,6 @@ function Landing() {
 const placeholders: Record<string, { title: string; description: string }> = {
   '/send': { title: 'Send money', description: 'Choose a recipient to get started.' },
   '/send/review': { title: 'Review your transfer', description: 'Review details before a transfer is confirmed.' },
-  '/send/processing': { title: 'Transfer processing', description: 'Transfer status updates will appear here.' },
-  '/send/success': { title: 'Transfer complete', description: 'Your payment receipt will appear here.' },
   '/receive': { title: 'Receive money', description: 'Your receive details will be available here.' },
   '/activity': { title: 'Activity', description: 'Your recent transfers will appear here.' },
   '/activity/:id': { title: 'Transaction details', description: 'Payment details will appear here.' },
@@ -62,8 +62,8 @@ export default function App() {
     <Route path="/dashboard" element={<RequireAuth><DashboardPage /></RequireAuth>} />
     <Route path="/send" element={<RequireAuth><SendPage /></RequireAuth>} />
     <Route path="/send/review" element={<RequireAuth><ReviewPage /></RequireAuth>} />
-    <Route path="/send/processing" element={<Placeholder path="/send/processing" />} />
-    <Route path="/send/success" element={<Placeholder path="/send/success" />} />
+    <Route path="/send/processing" element={<RequireAuth><ProcessingPage /></RequireAuth>} />
+    <Route path="/send/success" element={<RequireAuth><SuccessPage /></RequireAuth>} />
     <Route path="/receive" element={<Placeholder path="/receive" />} />
     <Route path="/activity" element={<Placeholder path="/activity" />} />
     <Route path="/activity/:id" element={<Placeholder path="/activity/:id" />} />
