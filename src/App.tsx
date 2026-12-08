@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Header } from './components/Header'
+import { HeroNetworkScene } from './components/HeroNetworkScene'
 import { PageContainer } from './components/PageContainer'
 import { Badge, Button, Card, Input, LoadingIndicator, StatusBadge, Toast } from './components/ui'
 import { RequireAuth } from './auth/RequireAuth'
@@ -46,20 +47,7 @@ function Landing() {
           <div className="trust-note"><span className="environment-mark" /> Sepolia testnet demo <span className="trust-separator">·</span> No real funds</div>
         </div>
         <div className="network-stage" role="img" aria-label="Payment route from a sender identity, through onchain settlement, to a recipient wallet">
-          <div className="network-stage-head"><span>PAYMENT ROUTE</span><span className="route-status"><i /> TESTNET</span></div>
-          <svg className="route-lines" viewBox="0 0 620 340" fill="none" aria-hidden="true">
-            <path className="route-contour" d="M18 260C85 223 93 137 167 138s95 85 157 55 103-119 168-77 68 73 110 25" />
-            <path className="route-contour" d="M4 288c83-39 99-126 171-125s88 82 147 54 103-119 168-77 68 73 110 25" />
-            <path className="route-base" d="M75 205h175c50 0 51-79 101-79h173" />
-            <path className="route-active" d="M75 205h175c50 0 51-79 101-79h173" />
-            <circle className="route-halo" cx="75" cy="205" r="16" /><circle className="route-node" cx="75" cy="205" r="5" />
-            <circle className="route-halo route-halo-center" cx="351" cy="126" r="20" /><circle className="route-node route-node-center" cx="351" cy="126" r="7" />
-            <circle className="route-halo route-halo-end" cx="524" cy="126" r="16" /><circle className="route-node route-node-end" cx="524" cy="126" r="5" />
-          </svg>
-          <div className="route-label route-label-start"><span>01 · IDENTITY</span><strong>Recipient found</strong><small>Email or phone</small></div>
-          <div className="route-label route-label-center"><span>02 · SETTLEMENT</span><strong>USDC transfer</strong><small>Sepolia · ERC-20</small></div>
-          <div className="route-label route-label-end"><span>03 · DELIVERY</span><strong>Wallet address</strong><small>Confirmed by you</small></div>
-          <div className="network-stage-foot"><span>CrossPay resolves the recipient before your wallet requests approval.</span><span>01 — 03</span></div>
+          <HeroNetworkScene />
         </div>
       </section>
     </main>
