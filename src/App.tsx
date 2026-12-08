@@ -1,7 +1,9 @@
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Header } from './components/Header'
+import { HeroNetworkScene } from './components/HeroNetworkScene'
 import { PageContainer } from './components/PageContainer'
-import { Badge, Button, Card, Divider, Input, LoadingIndicator, StatusBadge, Toast } from './components/ui'
+import { Badge, Button, Card, Input, LoadingIndicator, StatusBadge, Toast } from './components/ui'
 import { RequireAuth } from './auth/RequireAuth'
 import { LoginPage } from './pages/LoginPage'
 import { DashboardPage } from './pages/DashboardPage'
@@ -11,29 +13,43 @@ import { ProcessingPage } from './pages/ProcessingPage'
 import { SuccessPage } from './pages/SuccessPage'
 
 function Landing() {
+  const heroTitleRef = useRef<HTMLHeadingElement>(null)
+  const [heroTitleVisible, setHeroTitleVisible] = useState(false)
+
+  useEffect(() => {
+    const heading = heroTitleRef.current
+    if (!heading) return
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      setHeroTitleVisible(true)
+      return
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setHeroTitleVisible(true)
+        observer.disconnect()
+      }
+    }, { threshold: 0.15 })
+
+    observer.observe(heading)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <main className="hero page-container">
-      <div className="hero-copy">
-        <Badge tone="success"><span className="dot" /> A simpler way to send</Badge>
-        <h1>Money moves.<br /><span>Life keeps up.</span></h1>
-        <p className="hero-description">Send money across borders with the ease of a familiar payment app. Clear fees, every time.</p>
-        <div className="hero-actions"><Button as="link" to="/login" size="large">Get started <span aria-hidden="true">→</span></Button><Button as="link" to="/login" variant="secondary" size="large">See how it works</Button></div>
-        <div className="trust-note"><span className="shield-icon" aria-hidden="true">✓</span><span>Simple. Safe. Transparent. Fast.</span></div>
-      </div>
-      <div className="preview-wrap" aria-label="Example payment summary">
-        <div className="preview-glow" />
-        <Card className="payment-card">
-          <div className="card-topline"><span className="eyebrow">PAYMENT PREVIEW</span><span className="secure-label"><span className="lock-icon">⌑</span> Secure</span></div>
-          <div className="recipient-row"><div className="avatar">VR</div><div><strong>Verified recipient</strong><span className="muted">recipient@example.com</span></div><span className="recipient-check">✓</span></div>
-          <Divider />
-          <div className="amount-label">You send</div><div className="amount-display">$100<span>.00</span><span className="currency-chip">USDC</span></div>
-          <div className="fee-row"><span>Transfer fee</span><span>$0.50</span></div>
-          <div className="receive-row"><span>They receive</span><strong>$99.50 <span>USDC</span></strong></div>
-          <Button className="full-width" size="large">Review transfer <span aria-hidden="true">→</span></Button>
-          <div className="settlement-note"><span className="tiny-check">✓</span> No surprises. Fee shown upfront.</div>
-        </Card>
-        <div className="floating-note"><div className="floating-icon">↗</div><div><strong>On its way</strong><span>Fast, reliable transfers</span></div></div>
-      </div>
+      <section className="hero-composition" aria-label="CrossPay payment routing">
+        <div className="hero-copy">
+          <div className="hero-kicker"><span className="hero-kicker-mark" /> PAYMENTS, MADE CLEAR</div>
+          <h1 ref={heroTitleRef} className={`hero-title${heroTitleVisible ? ' is-visible' : ''}`}><span className="hero-title-line"><span className="hero-title-material hero-title-two-tone">Send across borders.</span></span><span className="hero-title-line"><span className="hero-title-material hero-title-subline">Stay in control.</span></span></h1>
+          <p className="hero-description">Send USDC using a person’s email or phone number. Review the recipient and amount, then approve the transfer from your wallet.</p>
+          <div className="hero-actions"><Button as="link" to="/login" size="large">Open CrossPay <span aria-hidden="true">→</span></Button><Button as="link" to="/send" variant="secondary" size="large">How sending works</Button></div>
+          <div className="trust-note"><span className="environment-mark" /> Sepolia testnet demo <span className="trust-separator">·</span> No real funds</div>
+        </div>
+        <div className="network-stage" role="img" aria-label="Payment route from a sender identity, through onchain settlement, to a recipient wallet">
+          <HeroNetworkScene />
+        </div>
+      </section>
     </main>
   )
 }
@@ -52,7 +68,7 @@ function Placeholder({ path }: { path: string }) {
 }
 
 function ComponentPreview() {
-  return <PageContainer className="placeholder-page"><Badge>UI foundation</Badge><h1>Reusable building blocks</h1><p>Typed components for upcoming payment flows.</p><div className="component-grid"><Card><h3>Inputs</h3><Input label="Email address" placeholder="you@example.com" /><Input label="Amount" placeholder="0.00" hint="Fees are always shown upfront." /></Card><Card><h3>Status & feedback</h3><StatusBadge status="confirmed" /><LoadingIndicator label="Preparing your transfer" /><Toast message="Your details are saved." /></Card></div></PageContainer>
+  return <PageContainer className="placeholder-page"><Badge>UI foundation</Badge><h1>Reusable building blocks</h1><p>Typed components for upcoming payment flows.</p><div className="component-grid"><Card><h3>Inputs</h3><Input label="Email address" placeholder="you@example.com" /><Input label="Amount" placeholder="0.00" hint="Enter an amount in USDC." /></Card><Card><h3>Status & feedback</h3><StatusBadge status="confirmed" /><LoadingIndicator label="Preparing your transfer" /><Toast message="Your details are saved." /></Card></div></PageContainer>
 }
 
 export default function App() {
