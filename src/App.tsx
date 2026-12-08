@@ -24,7 +24,7 @@ function Landing() {
         <div className="preview-glow" />
         <Card className="payment-card">
           <div className="card-topline"><span className="eyebrow">PAYMENT PREVIEW</span><span className="secure-label"><span className="lock-icon">⌑</span> Secure</span></div>
-          <div className="recipient-row"><div className="avatar">RK</div><div><strong>Rahul Kumar</strong><span className="muted">rahul@example.com</span></div><span className="recipient-check">✓</span></div>
+          <div className="recipient-row"><div className="avatar">VR</div><div><strong>Verified recipient</strong><span className="muted">recipient@example.com</span></div><span className="recipient-check">✓</span></div>
           <Divider />
           <div className="amount-label">You send</div><div className="amount-display">$100<span>.00</span><span className="currency-chip">USDC</span></div>
           <div className="fee-row"><span>Transfer fee</span><span>$0.50</span></div>

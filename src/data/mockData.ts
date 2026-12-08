@@ -8,8 +8,8 @@ export const mockSender = {
 } as const
 
 export const mockRecipient = {
-  name: 'Rahul Kumar',
-  email: 'rahul@example.com',
+  name: 'Verified recipient',
+  email: 'recipient@example.com',
   smartAccount: '0xBBB...',
   balance: 100,
   currency: 'USDC',

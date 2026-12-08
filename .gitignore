@@ -1,9 +1,13 @@
 # Dependencies
 node_modules/
+.npm-cache/
+.npm-logs/
+.tmp/
 
 # Build output
 dist/
 build/
+coverage/
 
 # Local environment files
 .env
@@ -16,10 +20,17 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 *.log
+.npm-*
 
 # TypeScript/Vite caches
 *.tsbuildinfo
 .vite/
+
+# Local tooling output
+.eslintcache
+.turbo/
+playwright-report/
+test-results/
 
 # Editor and OS files
 .vscode/*
