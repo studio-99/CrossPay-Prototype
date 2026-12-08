@@ -37,6 +37,6 @@ export function LoginPage() {
       <p className="terms-copy">By continuing, you agree to the CrossPay demo terms.</p>
       <div className="demo-note"><span className="demo-dot" /><div><strong>Testnet Demo</strong><span>No real money is used.</span></div></div>
     </section>
-    <aside className="login-aside"><div className="aside-mark">↗</div><h2>Across borders.<br /><span>Closer together.</span></h2><p>A simple way to send money to the people who matter.</p><div className="aside-footer">Simple. Safe. Transparent. Fast.</div></aside>
+    <aside className="login-aside"><div className="aside-mark" aria-hidden="true"><span /><span /></div><p className="aside-kicker">THE CROSSPAY FLOW</p><h2>Recipient first.<br /><span>Your wallet confirms.</span></h2><p>Find someone by email or phone. Review who will receive the payment before your wallet asks you to approve it.</p><div className="aside-footer">IDENTITY <span>→</span> REVIEW <span>→</span> APPROVAL</div></aside>
   </main>
 }
