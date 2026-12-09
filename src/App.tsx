@@ -14,6 +14,9 @@ import { SendPage } from './pages/SendPage'
 import { ReviewPage } from './pages/ReviewPage'
 import { ProcessingPage } from './pages/ProcessingPage'
 import { SuccessPage } from './pages/SuccessPage'
+import { GlobeSection } from './components/GlobeSection'
+import { ComingSoon } from './pages/ComingSoon'
+import { DemoPage } from './pages/DemoPage'
 
 function Landing() {
   const scrollToHowItWorks = () => {
@@ -63,7 +66,7 @@ function Landing() {
         <div className="hero-3d-center">
           <div className="hero-3d-kicker">
             <span className="hero-kicker-mark" />
-            WALLETLESS CROSS-BORDER PAYMENTS
+            CROSS-BORDER PAYMENTS · TESTNET DEMO
           </div>
           <h1 className="hero-3d-title">
             Send across borders.{' '}
@@ -81,15 +84,18 @@ function Landing() {
             </Button>
           </div>
           <p className="hero-3d-trust">
-            Fee ~$0.01 | Arrives in ~3 sec | Verified onchain receipt
+            Sepolia testnet preview · Wallet approval required for real transfers
           </p>
+          <small className="hero-demo-note">Demo build on the Sepolia test network.</small>
         </div>
       </HeroParallaxScope>
+
+      <GlobeSection />
 
       <section id="how-it-works" className="how-section page-container" aria-labelledby="how-title">
         <div className="how-header">
           <Badge tone="neutral">How it works</Badge>
-          <h2 id="how-title">Three steps, zero crypto complexity</h2>
+            <h2 id="how-title">Three steps to review a testnet transfer</h2>
         </div>
         <div className="how-grid">
           <Card className="how-card">
@@ -104,26 +110,13 @@ function Landing() {
           </Card>
           <Card className="how-card">
             <span className="how-step">03</span>
-            <h3>Instant verified receipt</h3>
-            <p>Stablecoin settlement completes in seconds with a verifiable receipt.</p>
+            <h3>See transfer status</h3>
+            <p>Real transfers are submitted to Sepolia and checked for confirmation.</p>
           </Card>
         </div>
       </section>
     </main>
   )
-}
-
-const placeholders: Record<string, { title: string; description: string }> = {
-  '/send': { title: 'Send money', description: 'Choose a recipient to get started.' },
-  '/send/review': { title: 'Review your transfer', description: 'Review details before a transfer is confirmed.' },
-  '/receive': { title: 'Receive money', description: 'Your receive details will be available here.' },
-  '/activity': { title: 'Activity', description: 'Your recent transfers will appear here.' },
-  '/activity/:id': { title: 'Transaction details', description: 'Payment details will appear here.' },
-}
-
-function Placeholder({ path }: { path: string }) {
-  const page = placeholders[path] ?? placeholders['/dashboard']
-  return <PageContainer className="placeholder-page"><Badge tone="neutral">Coming in a later milestone</Badge><h1>{page.title}</h1><p>{page.description}</p><Button variant="secondary" onClick={() => window.history.back()}>Go back</Button></PageContainer>
 }
 
 function ComponentPreview() {
@@ -134,14 +127,15 @@ export default function App() {
   return <div className="app-shell"><Navbar /><Routes>
     <Route path="/" element={<Landing />} />
     <Route path="/login" element={<LoginPage />} />
+    <Route path="/demo" element={<DemoPage />} />
     <Route path="/dashboard" element={<RequireAuth><DashboardPage /></RequireAuth>} />
     <Route path="/send" element={<RequireAuth><SendPage /></RequireAuth>} />
     <Route path="/send/review" element={<RequireAuth><ReviewPage /></RequireAuth>} />
     <Route path="/send/processing" element={<RequireAuth><ProcessingPage /></RequireAuth>} />
     <Route path="/send/success" element={<RequireAuth><SuccessPage /></RequireAuth>} />
-    <Route path="/receive" element={<Placeholder path="/receive" />} />
-    <Route path="/activity" element={<Placeholder path="/activity" />} />
-    <Route path="/activity/:id" element={<Placeholder path="/activity/:id" />} />
+    <Route path="/receive" element={<ComingSoon title="Receive" />} />
+    <Route path="/activity" element={<ComingSoon title="Transactions" />} />
+    <Route path="/activity/:id" element={<ComingSoon title="Transaction details" />} />
     <Route path="/components" element={<ComponentPreview />} />
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes><footer className="site-footer"><span>© 2026 CrossPay · S.H.I.E.L.D-X</span><span>Demo experience · Test data only</span></footer></div>

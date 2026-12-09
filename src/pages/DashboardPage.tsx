@@ -5,6 +5,7 @@ import { testToken } from '../config/blockchain'
 import { useWallet } from '../hooks/useWallet'
 import { useTokenBalance } from '../hooks/useTokenBalance'
 import { useTransactionHistory } from '../hooks/useTransactionHistory'
+import { TestnetBanner } from '../components/TestnetBanner'
 
 const addressLabel = (address: string) => `${address.slice(0, 6)}…${address.slice(-4)}`
 const amountLabel = (value: number) => value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 })
@@ -15,7 +16,7 @@ export function DashboardPage() {
   const balance = useTokenBalance()
   const history = useTransactionHistory(wallet.address)
   const navigate = useNavigate()
-  return <main className="dashboard-page page-container">
+  return <main className="dashboard-page page-container"><TestnetBanner />
     <div className="dashboard-heading"><div><Badge tone="warning"><span className="dot" /> Sepolia Testnet · Demo token</Badge><h1>Your wallet</h1><p>Your CrossPay balance, straight from the test token contract.</p></div><div className="dashboard-heading-actions">{wallet.address && <Button variant="secondary" disabled={wallet.isDisconnecting} onClick={() => wallet.disconnect()}>{wallet.isDisconnecting ? 'Disconnecting…' : 'Disconnect'}</Button>}<Button variant="quiet" onClick={() => { logout(); navigate('/', { replace: true }) }}>Log out</Button></div></div>
     {!wallet.isConnected ? <Card className="wallet-empty"><span className="empty-review-icon">↗</span><h2>Connect wallet to view your balance</h2><p>Connect an EVM wallet on Sepolia to see your {testToken.symbol} test token balance.</p><Button onClick={() => wallet.connect()} disabled={wallet.isConnecting}>{wallet.isConnecting ? 'Connecting…' : 'Connect Wallet'}</Button>{wallet.error && <p className="field-error">Wallet connection failed. Check your wallet and try again.</p>}</Card> : <>
       <Card className="balance-card"><span className="balance-label">AVAILABLE BALANCE · {testToken.symbol} TEST TOKEN</span><div className="balance-amount">{balance.isLoading ? 'Loading…' : balance.balance === null ? 'Unavailable' : amountLabel(balance.balance)} <span>{testToken.symbol}</span></div><span className="balance-caption">Sepolia Testnet · ERC-20 token balance</span><div className="balance-account">Connected wallet <span>{wallet.address ? addressLabel(wallet.address) : ''}</span></div>{!wallet.isSupportedNetwork && <div className="wallet-warning">Sepolia is required. <Button size="small" onClick={() => wallet.switchToTestnet()}>Switch network</Button></div>}{!testToken.address && <p className="dashboard-error">Test token is not configured. Set VITE_TEST_USDC_ADDRESS.</p>}{balance.error && <p className="dashboard-error">Balance could not be loaded. Check the Sepolia RPC and token contract settings.</p>}{balance.balance === 0 && !balance.isLoading && <p className="dashboard-error">This wallet has no {testToken.symbol} test tokens yet.</p>}</Card>

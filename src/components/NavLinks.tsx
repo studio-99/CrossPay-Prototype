@@ -56,7 +56,13 @@ export function NavLinks({ authenticated }: NavLinksProps) {
               className="cp-nav-item"
               onMouseEnter={() => setHoveredId(item.id)}
             >
-              <NavLink
+              {item.status === 'soon' ? <span
+                className="cp-nav-link cp-nav-link-soon"
+                aria-disabled="true"
+                title="Coming soon"
+              >
+                <span className="cp-nav-label">{item.label}</span><span className="cp-soon-badge">Soon</span>
+              </span> : <NavLink
                 to={item.path}
                 end={item.path === '/'}
                 className={() => `cp-nav-link${active ? ' is-active' : ''}`}
@@ -74,6 +80,7 @@ export function NavLinks({ authenticated }: NavLinksProps) {
                   <span className="cp-nav-hover-pill" aria-hidden="true" />
                 )}
                 <span className="cp-nav-label">{item.label}</span>
+                {item.status === 'demo' && <span className="cp-demo-dot" title="Simulated demo" aria-label="Simulated" />}
                 {active && (
                   reducedMotion ? (
                     <span className="cp-nav-active-dot" aria-hidden="true" />
@@ -86,7 +93,7 @@ export function NavLinks({ authenticated }: NavLinksProps) {
                     />
                   )
                 )}
-              </NavLink>
+              </NavLink>}
             </li>
           )
         })}

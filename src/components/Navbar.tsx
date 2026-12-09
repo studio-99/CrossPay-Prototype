@@ -5,6 +5,7 @@ import { useAuth } from '../auth/AuthContext'
 import { MobileMenu } from './MobileMenu'
 import { NavLinks } from './NavLinks'
 import { ProfileMenu } from './ProfileMenu'
+import { DemoBadge } from './DemoBadge'
 
 export function Navbar() {
   const { authenticated } = useAuth()
@@ -38,6 +39,7 @@ export function Navbar() {
           <span className="cp-logo-text">
             Cross<span>Pay</span>
           </span>
+          <span title="Running on the Sepolia test network. No real money."><DemoBadge label="Testnet" size="small" /></span>
         </Link>
 
         {/* Center: Desktop links */}

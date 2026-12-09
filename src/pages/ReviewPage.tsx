@@ -11,6 +11,7 @@ import { prepareTokenTransfer, friendlyWalletError } from '../services/tokenTran
 import { useEffect } from 'react'
 import { recordBackendTransaction, removeTransaction, saveTransaction } from '../services/transactionHistory'
 import { isAddress, type Address } from 'viem'
+import { TestnetBanner } from '../components/TestnetBanner'
 
 const money = (value: number) => value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
@@ -117,7 +118,7 @@ export function ReviewPage() {
     })()
   }
 
-  return <main className="review-page page-container">
+  return <main className="review-page page-container"><TestnetBanner />
     <div className="review-heading"><Badge tone="warning">SEPOLIA TESTNET</Badge><h1>Review payment</h1><p>Check the details. Your wallet will ask you to approve the transfer.</p></div>
     <div className="review-layout">
       <Card className="review-card">

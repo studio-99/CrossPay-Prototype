@@ -80,15 +80,20 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             <ul className="cp-mobile-list">
               {links.map((item) => (
                 <li key={item.id}>
-                  <NavLink
+                  {item.status === 'soon' ? <span
+                    className="cp-mobile-link cp-mobile-link-soon"
+                    aria-disabled="true"
+                    title="Coming soon"
+                  ><span>{item.label}</span><span className="cp-soon-badge">Soon</span></span> : <NavLink
                     to={item.path}
                     end={item.path === '/'}
                     className={({ isActive }) => `cp-mobile-link${isActive ? ' is-active' : ''}`}
                     onClick={(event) => handleMobileLink(event, item.path)}
                   >
                     <span>{item.label}</span>
+                    {item.status === 'demo' && <span className="cp-demo-dot" title="Simulated demo" aria-label="Simulated" />}
                     <span className="cp-mobile-arrow" aria-hidden="true">→</span>
-                  </NavLink>
+                  </NavLink>}
                 </li>
               ))}
             </ul>

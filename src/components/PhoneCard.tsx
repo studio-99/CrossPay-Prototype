@@ -17,7 +17,7 @@ export function PhoneCard() {
         <div className="hero-phone-screen">
           <div className="hero-phone-top">
             <span className="hero-phone-brand">CrossPay</span>
-            <span className="hero-phone-pill">Instant</span>
+            <span className="hero-phone-pill">Demo</span>
           </div>
 
           <div className="hero-phone-amount">
@@ -116,7 +116,7 @@ export function PhoneCard() {
             </motion.div>
             <div className="hero-phone-status-copy">
               <strong>Payment sent</strong>
-              <small>Delivered in ~3 sec</small>
+              <small>Testnet transfer preview</small>
             </div>
           </div>
         </div>
