@@ -8,6 +8,7 @@ import { useWallet } from '../hooks/useWallet'
 import { useTokenBalance } from '../hooks/useTokenBalance'
 import { Button as UiButton } from '../components/ui'
 import { testToken } from '../config/blockchain'
+import { TestnetBanner } from '../components/TestnetBanner'
 
 function formatMoney(value: number) {
   return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)
@@ -65,7 +66,7 @@ export function SendPage() {
     navigate('/send/review')
   }
 
-  return <main className="send-page page-container">
+  return <main className="send-page page-container"><TestnetBanner />
     <div className="send-intro"><Badge tone="success">Simple, clear payments</Badge><h1>Send money</h1><p>Send USDC across borders using a CrossPay identifier.</p></div>
     <div className="send-grid"><Card className="send-form-card">
       <div className="sender-summary"><span className="sender-avatar">{user.name.slice(0,1)}</span><div><small>FROM</small><strong>{wallet.address ? `${wallet.address.slice(0,6)}…${wallet.address.slice(-4)}` : user.name}</strong></div><span className="sender-balance">{tokenBalance.balance === null ? 'Balance unavailable' : `$${formatMoney(availableBalance)} ${testToken.symbol} available`}</span></div>
