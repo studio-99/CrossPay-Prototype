@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { DemoBadge } from '../components/DemoBadge'
@@ -8,13 +9,16 @@ import { Button } from '../components/ui'
 import { DemoFlowTimeline } from '../components/demo/DemoFlowTimeline'
 import { PaymentRouteDemo } from '../components/demo/PaymentRouteDemo'
 import { PrototypeScreens } from '../components/demo/PrototypeScreens'
+import { DemoRequirementsDialog, shouldShowDemoRequirements } from '../components/demo/DemoRequirementsDialog'
 
 export function DemoPage() {
   const reduce = useReducedMotion()
+  const [showRequirements, setShowRequirements] = useState(shouldShowDemoRequirements)
   return <main className="crosspay-story page-container">
+    {showRequirements && <DemoRequirementsDialog onStart={() => setShowRequirements(false)} />}
     <TestnetBanner />
     <section className="story-hero" aria-labelledby="story-title">
-      <div className="story-hero-copy"><DemoBadge label="Prototype walkthrough" size="small"/><span className="story-eyebrow">How CrossPay works</span><h1 id="story-title">Cross-border payments, <span>as simple as UPI.</span></h1><p>Find a recipient by identifier, review a stablecoin test-token transfer, then approve it from your connected wallet. Settlement happens on Sepolia.</p><div className="story-hero-actions"><Button as="link" to="/send">Try a Sepolia transfer</Button><a href="#prototype-flow">Explore the flow ↓</a></div><small className="story-accuracy-note">Prototype only · Test token · Wallet approval required</small></div>
+      <div className="story-hero-copy"><DemoBadge label="Prototype walkthrough" size="small"/><span className="story-eyebrow">How CrossPay works</span><h1 id="story-title">Cross-border payments, <span>as simple as UPI.</span></h1><p>Find a recipient by identifier, review a stablecoin test-token transfer, then approve it from your connected wallet. Settlement happens on Sepolia.</p><div className="story-demo-identities" aria-label="Prototype demo identities"><span>Demo sender</span><code>aarav@example.com</code><span className="story-demo-arrow" aria-hidden="true">→</span><span>Demo recipient</span><code>rahul@example.com</code></div><div className="story-hero-actions"><Button as="link" to="/send">Try a Sepolia transfer</Button><a href="#prototype-flow">Explore the flow ↓</a></div><small className="story-accuracy-note">Prototype only · Test token · Wallet approval required</small></div>
       <motion.div className="story-product-collage" initial={reduce ? false : {opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.6}}><div className="story-collage-phone"><PhoneCard /></div><div className="story-collage-recipient"><span>RECIPIENT LOOKUP</span><strong>Rahul Kumar</strong><small>rahul@example.com · Verified</small></div><div className="story-collage-receipt"><ReceiptCard /></div><DemoBadge label="Illustrative UI" size="small"/></motion.div>
     </section>
     <div id="prototype-flow"><DemoFlowTimeline /></div>
